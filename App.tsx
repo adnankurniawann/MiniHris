@@ -1,27 +1,67 @@
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Alert, Button } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import AbsenScreen from './src/screens/AbsenScreen';
 import DetailScreen from './src/screens/DetailScreen';
 import RiwayatScreen from './src/screens/RiwayatScreen';
-import CutiScreen from './src/screens/CutiScreen'; 
+import CutiScreen from './src/screens/CutiScreen';
+import LoginScreen from './src/screens/LoginScreen';
+import { bacaToken, hapusToken } from './src/auth';
 import type { RootStackParamList } from './src/types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
+  const [token, setToken] = useState<string | null>(null);
+  const [sedangCek, setSedangCek] = useState(true);
+
+  useEffect(() => {
+    bacaToken().then(hasil => {
+      setToken(hasil);
+      setSedangCek(false);
+    });
+  }, []);
+
+  async function onKeluar() {
+    try {
+      await hapusToken();
+      setToken(null);
+    } catch {
+      Alert.alert('Gagal keluar, coba lagi');
+    }
+  }
+
+  if (sedangCek) {
+    return <ActivityIndicator style={{ flex: 1 }} size="large" />;
+  }
+
   return (
     <NavigationContainer>
       <Stack.Navigator>
-        <Stack.Screen name="Absen" component={AbsenScreen} options={{ title: 'MiniHris' }} />
-        <Stack.Screen name="Riwayat" component={RiwayatScreen} />
-        <Stack.Screen name="Detail"
-        component={DetailScreen}
-        options={({ route }) => ({ title: route.params.tanggal })}
-        />
-        <Stack.Screen name="Cuti"
-        component={CutiScreen}
-        options={{title: 'Ajukan Cuti'}}
-        />
+        {token ? (
+          <>
+            <Stack.Screen
+              name="Absen"
+              component={AbsenScreen}
+              options={{
+                title: 'MiniHris',
+                headerRight: () => <Button title="Keluar" onPress={onKeluar} />,
+              }}
+            />
+            <Stack.Screen name="Riwayat" component={RiwayatScreen} />
+            <Stack.Screen
+              name="Detail"
+              component={DetailScreen}
+              options={({ route }) => ({ title: route.params.tanggal })}
+            />
+            <Stack.Screen name="Cuti" component={CutiScreen} options={{ title: 'Ajukan Cuti' }} />
+          </>
+        ) : (
+          <Stack.Screen name="Login" options={{ title: 'Masuk' }}>
+            {() => <LoginScreen onLogin={setToken} />}
+          </Stack.Screen>
+        )}
       </Stack.Navigator>
     </NavigationContainer>
   );
