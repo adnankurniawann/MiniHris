@@ -13,7 +13,10 @@ export default function App() {
       <Stack.Navigator>
         <Stack.Screen name="Absen" component={AbsenScreen} options={{ title: 'MiniHris' }} />
         <Stack.Screen name="Riwayat" component={RiwayatScreen} />
-        <Stack.Screen name="Detail" component={DetailScreen} />
+        <Stack.Screen name="Detail"
+        component={DetailScreen}
+        options={({ route }) => ({ title: route.params.tanggal })}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );
