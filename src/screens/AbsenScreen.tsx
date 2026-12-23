@@ -9,7 +9,6 @@ import {
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import AttendanceCard from '../components/AttendanceCard';
 import type { RootStackParamList } from '../types';
-import RiwayatScreen from './RiwayatScreen';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Absen'>;
 
@@ -32,7 +31,7 @@ export default function AbsenScreen({ navigation }: Props) {
     <KeyboardAvoidingView style={styles.flex} behavior="padding">
       <ScrollView contentContainerStyle={styles.isi} keyboardShouldPersistTaps="handled">
         <AttendanceCard
-          tanggal={'tanggal'}
+          tanggal={tanggal}
           status={status}
           jamMasuk={jamMasuk}
           jamPulang={jamPulang}
