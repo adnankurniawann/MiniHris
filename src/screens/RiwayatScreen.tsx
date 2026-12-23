@@ -1,4 +1,9 @@
-import { FlatList, Text, View } from 'react-native';
+import { FlatList, Pressable, Text } from 'react-native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { RootStackParamList } from '../types';
+
+type Props = NativeStackScreenProps<RootStackParamList, 'Riwayat'>;
+
 
 const RIWAYAT = [
   { id: '1', tanggal: '2026-12-22', jamMasuk: '08.02.11', jamPulang: '17.05.40', catatan: 'WFH' },
@@ -6,16 +11,18 @@ const RIWAYAT = [
   { id: '3', tanggal: '2026-12-18', jamMasuk: '07.55.47', jamPulang: '17.10.05', catatan: '' },
 ];
 
-export default function RiwayatScreen() {
+export default function RiwayatScreen({ navigation }: Props) {
   return (
     <FlatList
       data={RIWAYAT}
       keyExtractor={item => item.id}
       renderItem={({ item }) => (
-        <View style={{ padding: 16, borderBottomWidth: 1, borderColor: '#ccc' }}>
-          <Text>{item.tanggal}</Text>
-          <Text>{item.jamMasuk} sampai {item.jamPulang}</Text>
-        </View>
+<Pressable
+  style={{ padding: 16, borderBottomWidth: 1, borderColor: '#ccc' }}
+  onPress={() => navigation.navigate('Detail', {jamMasuk: item.jamMasuk, jamPulang: item.jamPulang, catatan: item.catatan})}
+><Text>{item.tanggal}</Text>
+<Text>{item.jamMasuk} sampai {item.jamPulang}</Text>
+        </Pressable>
       )}
     />
   );
