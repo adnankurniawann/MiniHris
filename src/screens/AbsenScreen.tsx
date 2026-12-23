@@ -9,6 +9,7 @@ import {
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import AttendanceCard from '../components/AttendanceCard';
 import type { RootStackParamList } from '../types';
+import RiwayatScreen from './RiwayatScreen';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Absen'>;
 
@@ -48,6 +49,10 @@ export default function AbsenScreen({ navigation }: Props) {
         <Button
           title="Lihat Detail"
           onPress={() => navigation.navigate('Detail', { jamMasuk, jamPulang, catatan })}
+        />
+        <Button
+          title="Lihat Riwayat"
+          onPress={() => navigation.navigate('Riwayat')}
         />
       </ScrollView>
     </KeyboardAvoidingView>
