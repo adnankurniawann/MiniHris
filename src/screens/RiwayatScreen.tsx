@@ -19,7 +19,7 @@ export default function RiwayatScreen({ navigation }: Props) {
       renderItem={({ item }) => (
 <Pressable
   style={{ padding: 16, borderBottomWidth: 1, borderColor: '#ccc' }}
-  onPress={() => navigation.navigate('Detail', {jamMasuk: item.jamMasuk, jamPulang: item.jamPulang, catatan: item.catatan})}
+  onPress={() => navigation.navigate('Detail', {jamMasuk: item.jamMasuk, jamPulang: item.jamPulang, catatan: item.catatan, tanggal: item.tanggal})}
 ><Text>{item.tanggal}</Text>
 <Text>{item.jamMasuk} sampai {item.jamPulang}</Text>
         </Pressable>

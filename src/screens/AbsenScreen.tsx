@@ -25,12 +25,14 @@ export default function AbsenScreen({ navigation }: Props) {
     if (!jamMasuk) setJamMasuk(jam);
     else setJamPulang(jam);
   }
+  
+  const tanggal = new Date().toLocaleDateString('id-ID');
 
   return (
     <KeyboardAvoidingView style={styles.flex} behavior="padding">
       <ScrollView contentContainerStyle={styles.isi} keyboardShouldPersistTaps="handled">
         <AttendanceCard
-          tanggal={new Date().toLocaleDateString('id-ID')}
+          tanggal={'tanggal'}
           status={status}
           jamMasuk={jamMasuk}
           jamPulang={jamPulang}
@@ -48,7 +50,7 @@ export default function AbsenScreen({ navigation }: Props) {
         />
         <Button
           title="Lihat Detail"
-          onPress={() => navigation.navigate('Detail', { jamMasuk, jamPulang, catatan })}
+          onPress={() => navigation.navigate('Detail', { jamMasuk, jamPulang, catatan, tanggal })}
         />
         <Button
           title="Lihat Riwayat"

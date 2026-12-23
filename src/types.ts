@@ -1,5 +1,6 @@
 export type RootStackParamList = {
   Absen: undefined;
   Riwayat: undefined;
-  Detail: { jamMasuk: string | null; jamPulang: string | null; catatan: string };
+  Detail: { jamMasuk: string | null; jamPulang: string | null; catatan: string; tanggal: string };
+                          
 };
