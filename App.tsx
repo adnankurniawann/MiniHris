@@ -2,6 +2,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import AbsenScreen from './src/screens/AbsenScreen';
 import DetailScreen from './src/screens/DetailScreen';
+import RiwayatScreen from './src/screens/RiwayatScreen';
 import type { RootStackParamList } from './src/types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -11,6 +12,7 @@ export default function App() {
     <NavigationContainer>
       <Stack.Navigator>
         <Stack.Screen name="Absen" component={AbsenScreen} options={{ title: 'MiniHris' }} />
+        <Stack.Screen name="Riwayat" component={RiwayatScreen} />
         <Stack.Screen name="Detail" component={DetailScreen} />
       </Stack.Navigator>
     </NavigationContainer>
