@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
+  Alert,
   Button,
   KeyboardAvoidingView,
   ScrollView,
@@ -8,6 +9,7 @@ import {
 } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import AttendanceCard from '../components/AttendanceCard';
+import { bacaRiwayat, simpanAbsen, tanggalHariIni } from '../riwayat';
 import type { RootStackParamList } from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Absen'>;
@@ -19,13 +21,31 @@ export default function AbsenScreen({ navigation }: Props) {
 
   const status = jamPulang ? 'Sudah pulang' : jamMasuk ? 'Sudah masuk' : 'Belum absen';
 
-  function onAbsen() {
+  const tanggal = tanggalHariIni();
+
+  useEffect(() => {
+    bacaRiwayat().then(riwayat => {
+      const hariIni = riwayat.find(item => item.tanggal === tanggalHariIni());
+      if (!hariIni) return;
+      setJamMasuk(hariIni.jamMasuk);
+      setJamPulang(hariIni.jamPulang);
+      setCatatan(hariIni.catatan);
+    });
+  }, []);
+
+  async function onAbsen() {
     const jam = new Date().toLocaleTimeString('id-ID');
-    if (!jamMasuk) setJamMasuk(jam);
-    else setJamPulang(jam);
+    const masuk = jamMasuk ?? jam;
+    const pulang = jamMasuk ? jam : null;
+
+    try {
+      await simpanAbsen({ tanggal, jamMasuk: masuk, jamPulang: pulang, catatan });
+      setJamMasuk(masuk);
+      setJamPulang(pulang);
+    } catch {
+      Alert.alert('Gagal menyimpan absen, coba lagi');
+    }
   }
-  
-  const tanggal = new Date().toLocaleDateString('id-ID');
 
   return (
     <KeyboardAvoidingView style={styles.flex} behavior="padding">
