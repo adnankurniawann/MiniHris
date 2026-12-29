@@ -79,6 +79,10 @@ export default function AbsenScreen({ navigation }: Props) {
           title="Ajukan Cuti"
           onPress={() => navigation.navigate('Cuti')}
         />
+        <Button
+          title='Daftar Karyawan'
+          onPress={() => navigation.navigate('Karyawan')}
+        />
       </ScrollView>
     </KeyboardAvoidingView>
   );

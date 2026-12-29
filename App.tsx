@@ -7,6 +7,7 @@ import DetailScreen from './src/screens/DetailScreen';
 import RiwayatScreen from './src/screens/RiwayatScreen';
 import CutiScreen from './src/screens/CutiScreen';
 import LoginScreen from './src/screens/LoginScreen';
+import KaryawanScreen from './src/screens/KaryawanScreen';
 import { bacaToken, hapusToken } from './src/auth';
 import type { RootStackParamList } from './src/types';
 
@@ -56,6 +57,7 @@ export default function App() {
               options={({ route }) => ({ title: route.params.tanggal })}
             />
             <Stack.Screen name="Cuti" component={CutiScreen} options={{ title: 'Ajukan Cuti' }} />
+            <Stack.Screen name="Karyawan" component={KaryawanScreen} options={{ title: 'Daftar Karyawan' }} />
           </>
         ) : (
           <Stack.Screen name="Login" options={{ title: 'Masuk' }}>
