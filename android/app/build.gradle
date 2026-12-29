@@ -1,6 +1,7 @@
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
+apply plugin: "org.jetbrains.kotlin.plugin.compose"
 
 /**
  * This is the configuration block to customize your React Native Android app.
@@ -78,6 +79,9 @@ android {
     compileSdk rootProject.ext.compileSdkVersion
 
     namespace "com.minihris"
+    buildFeatures {
+        compose true
+    }
     defaultConfig {
         applicationId "com.minihris"
         minSdkVersion rootProject.ext.minSdkVersion
@@ -110,6 +114,7 @@ android {
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
+    implementation("androidx.glance:glance-appwidget:1.2.0")
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")
