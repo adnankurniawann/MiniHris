@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Button } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import AbsenScreen from './src/screens/AbsenScreen';
+import { CommonActions, NavigationContainer, type LinkingOptions } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';import AbsenScreen from './src/screens/AbsenScreen';
 import DetailScreen from './src/screens/DetailScreen';
 import RiwayatScreen from './src/screens/RiwayatScreen';
 import CutiScreen from './src/screens/CutiScreen';
@@ -12,6 +11,11 @@ import { bacaToken, hapusToken } from './src/auth';
 import type { RootStackParamList } from './src/types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
+const linking: LinkingOptions<RootStackParamList> = {
+  prefixes: ['minihris://'],
+  config: { screens: { Absen: 'absen' } },
+  getActionFromState: () => CommonActions.navigate('Absen', undefined, { pop: true }),
+};
 
 export default function App() {
   const [token, setToken] = useState<string | null>(null);
@@ -38,7 +42,7 @@ export default function App() {
   }
 
   return (
-    <NavigationContainer>
+    <NavigationContainer linking={linking}>
       <Stack.Navigator>
         {token ? (
           <>
