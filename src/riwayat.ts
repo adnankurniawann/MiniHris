@@ -23,7 +23,7 @@ export async function bacaRiwayat(): Promise<Absen[]> {
 }
 
 export async function simpanAbsen(absen: Absen) {
-const lama = await bacaRiwayat();
+  const lama = await bacaRiwayat();
   const sisa = lama.filter(item => item.tanggal !== absen.tanggal);
   await storage.setItem(KUNCI, JSON.stringify([absen, ...sisa]));
-}   
+}
