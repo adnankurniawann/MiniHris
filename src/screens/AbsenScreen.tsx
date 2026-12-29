@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import {
   Alert,
   Button,
@@ -9,43 +8,13 @@ import {
 } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import AttendanceCard from '../components/AttendanceCard';
-import { bacaRiwayat, simpanAbsen, tanggalHariIni } from '../riwayat';
+import { useAttendance } from '../hooks/useAttendance';
 import type { RootStackParamList } from '../types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Absen'>;
 
 export default function AbsenScreen({ navigation }: Props) {
-  const [jamMasuk, setJamMasuk] = useState<string | null>(null);
-  const [jamPulang, setJamPulang] = useState<string | null>(null);
-  const [catatan, setCatatan] = useState('');
-
-  const status = jamPulang ? 'Sudah pulang' : jamMasuk ? 'Sudah masuk' : 'Belum absen';
-
-  const tanggal = tanggalHariIni();
-
-  useEffect(() => {
-    bacaRiwayat().then(riwayat => {
-      const hariIni = riwayat.find(item => item.tanggal === tanggalHariIni());
-      if (!hariIni) return;
-      setJamMasuk(hariIni.jamMasuk);
-      setJamPulang(hariIni.jamPulang);
-      setCatatan(hariIni.catatan);
-    });
-  }, []);
-
-  async function onAbsen() {
-    const jam = new Date().toLocaleTimeString('id-ID');
-    const masuk = jamMasuk ?? jam;
-    const pulang = jamMasuk ? jam : null;
-
-    try {
-      await simpanAbsen({ tanggal, jamMasuk: masuk, jamPulang: pulang, catatan });
-      setJamMasuk(masuk);
-      setJamPulang(pulang);
-    } catch {
-      Alert.alert('Gagal menyimpan absen, coba lagi');
-    }
-  }
+  const { tanggal, status, jamMasuk, jamPulang, catatan, setCatatan, absen } = useAttendance();
 
   return (
     <KeyboardAvoidingView style={styles.flex} behavior="padding">
@@ -64,7 +33,7 @@ export default function AbsenScreen({ navigation }: Props) {
         />
         <Button
           title={jamMasuk ? 'Absen Pulang' : 'Absen Masuk'}
-          onPress={onAbsen}
+          onPress={absen}
           disabled={jamPulang !== null}
         />
         <Button
