@@ -34,5 +34,13 @@ export function useAttendance() {
     }
   }
 
-  return { tanggal, status, jamMasuk, jamPulang, catatan, setCatatan, absen };
+  function ubahCatatan(teks: string) {
+    setCatatan(teks);
+    if (!jamMasuk) return;
+    simpanAbsen({ tanggal, jamMasuk, jamPulang, catatan: teks }).catch(() =>
+      Alert.alert('Gagal menyimpan catatan'),
+    );
+  }
+
+  return { tanggal, status, jamMasuk, jamPulang, catatan, ubahCatatan, absen };
 }

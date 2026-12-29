@@ -1,5 +1,4 @@
 import {
-  Alert,
   Button,
   KeyboardAvoidingView,
   ScrollView,
@@ -14,7 +13,7 @@ import type { RootStackParamList } from '../types';
 type Props = NativeStackScreenProps<RootStackParamList, 'Absen'>;
 
 export default function AbsenScreen({ navigation }: Props) {
-  const { tanggal, status, jamMasuk, jamPulang, catatan, setCatatan, absen } = useAttendance();
+  const { tanggal, status, jamMasuk, jamPulang, catatan, ubahCatatan, absen } = useAttendance();
 
   return (
     <KeyboardAvoidingView style={styles.flex} behavior="padding">
@@ -29,7 +28,7 @@ export default function AbsenScreen({ navigation }: Props) {
           style={styles.input}
           placeholder="Catatan (WFH, alasan telat)"
           value={catatan}
-          onChangeText={setCatatan}
+          onChangeText={ubahCatatan}
         />
         <Button
           title={jamMasuk ? 'Absen Pulang' : 'Absen Masuk'}
