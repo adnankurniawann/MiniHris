@@ -1,4 +1,5 @@
 package com.minihris
+
 import android.content.Context
 
 data class Shift(val nama: String, val mulai: String, val selesai: String)
