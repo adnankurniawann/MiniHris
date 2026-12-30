@@ -26,7 +26,7 @@ fun tulisShift(context: Context, shift: Shift) {
         .putString("mulai", shift.mulai)
         .putString("selesai", shift.selesai)
         .apply()
-        shiftAktif.value = shift
+    shiftAktif.value = shift
 }
 
 fun jamSekarang(): String = SimpleDateFormat("HH.mm", Locale.US).format(Date())
