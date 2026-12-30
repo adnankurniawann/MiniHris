@@ -13,3 +13,12 @@ fun bacaShift(context: Context): Shift? {
     val selesai = data.getString("selesai", null) ?: return null
     return Shift(nama, mulai, selesai)
 }
+
+fun tulisShift(context: Context, shift: Shift) {
+    context.getSharedPreferences("shift", Context.MODE_PRIVATE)
+        .edit()
+        .putString("nama", shift.nama)
+        .putString("mulai", shift.mulai)
+        .putString("selesai", shift.selesai)
+        .apply()
+}
