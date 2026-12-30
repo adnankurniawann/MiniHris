@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Button } from 'react-native';
 import { CommonActions, NavigationContainer, type LinkingOptions } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';import AbsenScreen from './src/screens/AbsenScreen';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import AbsenScreen from './src/screens/AbsenScreen';
 import DetailScreen from './src/screens/DetailScreen';
 import RiwayatScreen from './src/screens/RiwayatScreen';
 import CutiScreen from './src/screens/CutiScreen';
