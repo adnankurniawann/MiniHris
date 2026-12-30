@@ -1,5 +1,14 @@
 package com.minihris
+import android.content.Context
 
 data class Shift(val nama: String, val mulai: String, val selesai: String)
 
 val shiftContoh = Shift("Shift Pagi", "08.00", "17.00")
+
+fun bacaShift(context: Context): Shift? {
+    val data = context.getSharedPreferences("shift", Context.MODE_PRIVATE)
+    val nama = data.getString("nama", null) ?: return null
+    val mulai = data.getString("mulai", null) ?: return null
+    val selesai = data.getString("selesai", null) ?: return null
+    return Shift(nama, mulai, selesai)
+}
