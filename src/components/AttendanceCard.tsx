@@ -7,7 +7,12 @@ type Props = {
   jamPulang: string | null;
 };
 
-export default function AttendanceCard({ tanggal, status, jamMasuk, jamPulang }: Props) {
+export default function AttendanceCard({
+  tanggal,
+  status,
+  jamMasuk,
+  jamPulang,
+}: Props) {
   return (
     <View style={styles.card}>
       <Text style={styles.tanggal}>{tanggal}</Text>
@@ -19,6 +24,12 @@ export default function AttendanceCard({ tanggal, status, jamMasuk, jamPulang }:
 }
 
 const styles = StyleSheet.create({
-  card: { borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 16, gap: 4 },
+  card: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    padding: 16,
+    gap: 4,
+  },
   tanggal: { fontSize: 18, fontWeight: 'bold' },
 });
