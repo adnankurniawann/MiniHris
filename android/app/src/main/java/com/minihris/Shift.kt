@@ -30,3 +30,6 @@ fun tulisShift(context: Context, shift: Shift) {
 }
 
 fun jamSekarang(): String = SimpleDateFormat("HH.mm", Locale.US).format(Date())
+
+fun statusShift(shift: Shift, jam: String): String =
+    if (jam < shift.mulai) "Belum mulai" else "Sedang berjalan"
