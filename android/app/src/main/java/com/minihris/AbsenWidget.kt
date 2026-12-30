@@ -37,7 +37,7 @@ class AbsenWidget : GlanceAppWidget() {
                     .clickable(actionStartActivity(bukaAbsen)),
                 contentAlignment = Alignment.Center,
             ) {
-                Column {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(shiftContoh.nama)
                     Text("${shiftContoh.mulai} sampai ${shiftContoh.selesai}")
                 }
