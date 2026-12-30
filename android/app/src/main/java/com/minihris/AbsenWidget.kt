@@ -45,7 +45,7 @@ class AbsenWidget : GlanceAppWidget() {
                 contentAlignment = Alignment.Center,
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    if (shift == null) {
+                    if (shift == null || jam >= shift.selesai) {
                         Text("Belum ada shift")
                     } else {
                         Text(shift.nama, style = TextStyle(fontWeight = FontWeight.Bold))
