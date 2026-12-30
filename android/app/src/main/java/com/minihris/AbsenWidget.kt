@@ -14,6 +14,7 @@ import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
+import androidx.glance.layout.Column
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
 import androidx.glance.text.Text
@@ -36,7 +37,10 @@ class AbsenWidget : GlanceAppWidget() {
                     .clickable(actionStartActivity(bukaAbsen)),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(shiftContoh.nama)
+                Column {
+                    Text(shiftContoh.nama)
+                    Text("${shiftContoh.mulai} sampai ${shiftContoh.selesai}")
+                }
             }
         }
     }
