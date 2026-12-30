@@ -1,6 +1,9 @@
 package com.minihris
 
 import android.content.Context
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow
 
 data class Shift(val nama: String, val mulai: String, val selesai: String)
@@ -25,3 +28,5 @@ fun tulisShift(context: Context, shift: Shift) {
         .apply()
         shiftAktif.value = shift
 }
+
+fun jamSekarang(): String = SimpleDateFormat("HH.mm", Locale.US).format(Date())
