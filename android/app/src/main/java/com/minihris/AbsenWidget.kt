@@ -51,4 +51,5 @@ class AbsenWidget : GlanceAppWidget() {
                 }
             }
         }
+    }
 }
