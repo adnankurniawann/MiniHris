@@ -20,6 +20,7 @@ import androidx.glance.layout.padding
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
+import androidx.compose.runtime.collectAsState
 
 class AbsenWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
@@ -30,9 +31,10 @@ class AbsenWidget : GlanceAppWidget() {
             MainActivity::class.java,
         )
 
-        val shift = bacaShift(context)
+        shiftAktif.value = bacaShift(context)
 
         provideContent {
+            val shift = shiftAktif.collectAsState().value
             Box(
                 modifier = GlanceModifier
                     .fillMaxSize()
