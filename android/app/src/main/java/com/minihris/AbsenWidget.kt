@@ -35,6 +35,7 @@ class AbsenWidget : GlanceAppWidget() {
 
         provideContent {
             val shift = shiftAktif.collectAsState().value
+            val jam = jamSekarang()
             Box(
                 modifier = GlanceModifier
                     .fillMaxSize()
@@ -49,6 +50,7 @@ class AbsenWidget : GlanceAppWidget() {
                     } else {
                         Text(shift.nama, style = TextStyle(fontWeight = FontWeight.Bold))
                         Text("${shift.mulai} sampai ${shift.selesai}")
+                        Text(statusShift(shift, jam))
                     }
                 }
             }
