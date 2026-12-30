@@ -30,7 +30,7 @@ class AbsenWidget : GlanceAppWidget() {
             MainActivity::class.java,
         )
 
-        val shift = bacaShift(context) ?: shiftContoh
+        val shift = bacaShift(context)
 
         provideContent {
             Box(
@@ -42,10 +42,13 @@ class AbsenWidget : GlanceAppWidget() {
                 contentAlignment = Alignment.Center,
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(shiftContoh.nama, style = TextStyle(fontWeight = FontWeight.Bold))
-                    Text("${shiftContoh.mulai} sampai ${shiftContoh.selesai}")
+                    if (shift == null) {
+                        Text("Belum ada shift")
+                    } else {
+                        Text(shift.nama, style = TextStyle(fontWeight = FontWeight.Bold))
+                        Text("${shift.mulai} sampai ${shift.selesai}")
+                    }
                 }
             }
         }
-    }
 }
