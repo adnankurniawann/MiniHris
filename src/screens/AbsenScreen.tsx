@@ -13,11 +13,15 @@ import type { RootStackParamList } from '../types';
 type Props = NativeStackScreenProps<RootStackParamList, 'Absen'>;
 
 export default function AbsenScreen({ navigation }: Props) {
-  const { tanggal, status, jamMasuk, jamPulang, catatan, ubahCatatan, absen } = useAttendance();
+  const { tanggal, status, jamMasuk, jamPulang, catatan, ubahCatatan, absen } =
+    useAttendance();
 
   return (
     <KeyboardAvoidingView style={styles.flex} behavior="padding">
-      <ScrollView contentContainerStyle={styles.isi} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        contentContainerStyle={styles.isi}
+        keyboardShouldPersistTaps="handled"
+      >
         <AttendanceCard
           tanggal={tanggal}
           status={status}
@@ -37,7 +41,14 @@ export default function AbsenScreen({ navigation }: Props) {
         />
         <Button
           title="Lihat Detail"
-          onPress={() => navigation.navigate('Detail', { jamMasuk, jamPulang, catatan, tanggal })}
+          onPress={() =>
+            navigation.navigate('Detail', {
+              jamMasuk,
+              jamPulang,
+              catatan,
+              tanggal,
+            })
+          }
         />
         <Button
           title="Lihat Riwayat"
@@ -48,7 +59,7 @@ export default function AbsenScreen({ navigation }: Props) {
           onPress={() => navigation.navigate('Cuti')}
         />
         <Button
-          title='Daftar Karyawan'
+          title="Daftar Karyawan"
           onPress={() => navigation.navigate('Karyawan')}
         />
       </ScrollView>
