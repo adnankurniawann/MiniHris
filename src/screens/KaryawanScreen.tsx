@@ -39,7 +39,9 @@ export default function KaryawanScreen() {
       data={karyawan}
       keyExtractor={item => String(item.id)}
       renderItem={({ item }) => (
-        <View style={{ padding: 16, borderBottomWidth: 1, borderColor: '#ccc' }}>
+        <View
+          style={{ padding: 16, borderBottomWidth: 1, borderColor: '#ccc' }}
+        >
           <Text>{item.name}</Text>
           <Text>{item.email}</Text>
         </View>
