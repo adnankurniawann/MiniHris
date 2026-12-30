@@ -8,7 +8,11 @@ export function useAttendance() {
   const [catatan, setCatatan] = useState('');
 
   const tanggal = tanggalHariIni();
-  const status = jamPulang ? 'Sudah pulang' : jamMasuk ? 'Sudah masuk' : 'Belum absen';
+  const status = jamPulang
+    ? 'Sudah pulang'
+    : jamMasuk
+    ? 'Sudah masuk'
+    : 'Belum absen';
 
   useEffect(() => {
     bacaRiwayat().then(riwayat => {
@@ -26,7 +30,12 @@ export function useAttendance() {
     const pulang = jamMasuk ? jam : null;
 
     try {
-      await simpanAbsen({ tanggal, jamMasuk: masuk, jamPulang: pulang, catatan });
+      await simpanAbsen({
+        tanggal,
+        jamMasuk: masuk,
+        jamPulang: pulang,
+        catatan,
+      });
       setJamMasuk(masuk);
       setJamPulang(pulang);
     } catch {
