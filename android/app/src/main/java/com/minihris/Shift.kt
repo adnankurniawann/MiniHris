@@ -1,10 +1,12 @@
 package com.minihris
 
 import android.content.Context
+import kotlinx.coroutines.flow.MutableStateFlow
 
 data class Shift(val nama: String, val mulai: String, val selesai: String)
 
 val shiftContoh = Shift("Shift Pagi", "08.00", "17.00")
+val shiftAktif = MutableStateFlow<Shift?>(null)
 
 fun bacaShift(context: Context): Shift? {
     val data = context.getSharedPreferences("shift", Context.MODE_PRIVATE)
@@ -21,4 +23,5 @@ fun tulisShift(context: Context, shift: Shift) {
         .putString("mulai", shift.mulai)
         .putString("selesai", shift.selesai)
         .apply()
+        shiftAktif.value = shift
 }
