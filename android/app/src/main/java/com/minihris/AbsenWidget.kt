@@ -17,7 +17,9 @@ import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
+import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
+import androidx.glance.text.TextStyle
 
 class AbsenWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
@@ -38,7 +40,7 @@ class AbsenWidget : GlanceAppWidget() {
                 contentAlignment = Alignment.Center,
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(shiftContoh.nama)
+                    Text(shiftContoh.nama, style = TextStyle(fontWeight = FontWeight.Bold))
                     Text("${shiftContoh.mulai} sampai ${shiftContoh.selesai}")
                 }
             }
