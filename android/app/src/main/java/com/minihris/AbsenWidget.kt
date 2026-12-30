@@ -30,7 +30,7 @@ class AbsenWidget : GlanceAppWidget() {
             MainActivity::class.java,
         )
 
-        val shift = shiftContoh
+        val shift = bacaShift(context) ?: shiftContoh
 
         provideContent {
             Box(
