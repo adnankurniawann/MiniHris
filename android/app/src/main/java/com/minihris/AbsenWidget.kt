@@ -46,7 +46,7 @@ class AbsenWidget : GlanceAppWidget() {
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     if (shift == null || jam >= shift.selesai) {
-                        Text("Belum ada shift")
+                        Text("Tidak ada shift")
                     } else {
                         Text(shift.nama, style = TextStyle(fontWeight = FontWeight.Bold))
                         Text("${shift.mulai} sampai ${shift.selesai}")
