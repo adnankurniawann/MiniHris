@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Button } from 'react-native';
-import { CommonActions, NavigationContainer, type LinkingOptions } from '@react-navigation/native';
+import {
+  CommonActions,
+  NavigationContainer,
+  type LinkingOptions,
+} from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import AbsenScreen from './src/screens/AbsenScreen';
 import DetailScreen from './src/screens/DetailScreen';
@@ -15,7 +19,8 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 const linking: LinkingOptions<RootStackParamList> = {
   prefixes: ['minihris://'],
   config: { screens: { Absen: 'absen' } },
-  getActionFromState: () => CommonActions.navigate('Absen', undefined, { pop: true }),
+  getActionFromState: () =>
+    CommonActions.navigate('Absen', undefined, { pop: true }),
 };
 
 export default function App() {
@@ -61,8 +66,16 @@ export default function App() {
               component={DetailScreen}
               options={({ route }) => ({ title: route.params.tanggal })}
             />
-            <Stack.Screen name="Cuti" component={CutiScreen} options={{ title: 'Ajukan Cuti' }} />
-            <Stack.Screen name="Karyawan" component={KaryawanScreen} options={{ title: 'Daftar Karyawan' }} />
+            <Stack.Screen
+              name="Cuti"
+              component={CutiScreen}
+              options={{ title: 'Ajukan Cuti' }}
+            />
+            <Stack.Screen
+              name="Karyawan"
+              component={KaryawanScreen}
+              options={{ title: 'Daftar Karyawan' }}
+            />
           </>
         ) : (
           <Stack.Screen name="Login" options={{ title: 'Masuk' }}>
