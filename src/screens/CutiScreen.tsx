@@ -32,13 +32,28 @@ export default function CutiScreen({ navigation }: Props) {
   return (
     <View style={styles.isi}>
       <Text>Tanggal mulai</Text>
-      <TextInput style={styles.input} placeholder="YYYY-MM-DD" value={mulai} onChangeText={setMulai} />
+      <TextInput
+        style={styles.input}
+        placeholder="YYYY-MM-DD"
+        value={mulai}
+        onChangeText={setMulai}
+      />
 
       <Text>Tanggal selesai</Text>
-      <TextInput style={styles.input} placeholder="YYYY-MM-DD" value={selesai} onChangeText={setSelesai} />
+      <TextInput
+        style={styles.input}
+        placeholder="YYYY-MM-DD"
+        value={selesai}
+        onChangeText={setSelesai}
+      />
 
       <Text>Alasan</Text>
-      <TextInput style={styles.input} placeholder="Contoh: acara keluarga" value={alasan} onChangeText={setAlasan} />
+      <TextInput
+        style={styles.input}
+        placeholder="Contoh: acara keluarga"
+        value={alasan}
+        onChangeText={setAlasan}
+      />
 
       <Button title="Kirim" onPress={onKirim} />
     </View>
