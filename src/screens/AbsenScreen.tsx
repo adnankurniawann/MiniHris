@@ -9,6 +9,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import AttendanceCard from '../components/AttendanceCard';
 import { useAttendance } from '../hooks/useAttendance';
 import type { RootStackParamList } from '../types';
+import { simpanShiftContoh } from '../shift';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Absen'>;
 
@@ -62,6 +63,7 @@ export default function AbsenScreen({ navigation }: Props) {
           title="Daftar Karyawan"
           onPress={() => navigation.navigate('Karyawan')}
         />
+        <Button title="Simpan Shift" onPress={simpanShiftContoh} />
       </ScrollView>
     </KeyboardAvoidingView>
   );
