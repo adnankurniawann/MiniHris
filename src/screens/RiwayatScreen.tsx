@@ -17,14 +17,18 @@ export default function RiwayatScreen({ navigation }: Props) {
     <FlatList
       data={riwayat}
       keyExtractor={item => item.tanggal}
-      ListEmptyComponent={<Text style={{ padding: 16 }}>Belum ada riwayat</Text>}
+      ListEmptyComponent={
+        <Text style={{ padding: 16 }}>Belum ada riwayat</Text>
+      }
       renderItem={({ item }) => (
         <Pressable
           style={{ padding: 16, borderBottomWidth: 1, borderColor: '#ccc' }}
           onPress={() => navigation.navigate('Detail', item)}
         >
           <Text>{item.tanggal}</Text>
-          <Text>{item.jamMasuk} sampai {item.jamPulang ?? '-'}</Text>
+          <Text>
+            {item.jamMasuk} sampai {item.jamPulang ?? '-'}
+          </Text>
         </Pressable>
       )}
     />
