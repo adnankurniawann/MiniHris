@@ -28,10 +28,20 @@ export default function LoginScreen({ onLogin }: Props) {
   return (
     <View style={styles.isi}>
       <Text>Username</Text>
-      <TextInput style={styles.input} value={username} onChangeText={setUsername} autoCapitalize="none" />
+      <TextInput
+        style={styles.input}
+        value={username}
+        onChangeText={setUsername}
+        autoCapitalize="none"
+      />
 
       <Text>Password</Text>
-      <TextInput style={styles.input} value={password} onChangeText={setPassword} secureTextEntry />
+      <TextInput
+        style={styles.input}
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+      />
 
       <Button title="Masuk" onPress={onMasuk} />
     </View>
